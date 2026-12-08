@@ -2,22 +2,11 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
-import { partytownSnippet } from '@qwik.dev/partytown/integration';
-import { partytownVite } from '@qwik.dev/partytown/utils';
 
 export default defineConfig(() => {
   return {
     build: { manifest: true },
-    plugins: [react(), tailwindcss(),
-      partytownVite({ dest: path.resolve('dist/~partytown'), debug: false }),
-      { name: 'tracking-worker', transformIndexHtml: (html: string) => html.replace('<!--tracking-worker-->', `<script>${partytownSnippet({
-        forward: ['dataLayer.push'],
-        // GTM's preview bootstrap has no CORS headers. Load this debug-only
-        // script in the page context while keeping the production container
-        // and its other tags in the worker.
-        loadScriptsOnMainThread: [/googletagmanager\.com\/debug\/bootstrap/],
-      })}</script>`) },
-    ],
+    plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

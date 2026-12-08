@@ -68,7 +68,7 @@ The website keeps the existing Apps Script URL and makes one POST per enquiry. T
 - Confirm the production host runs the Node API or an equivalent adapter. A static-only upload cannot accept enquiries by itself.
 - Set `SITE_INDEXABLE=true` at build and runtime only for the canonical production site. Previews stay noindex.
 - No historic redirect map was invented: the inspected original application used root-URL views. Add verified legacy URLs from hosting/Search Console if any exist.
-- The owner supplied GTM container `GTM-WRZZBS6F`; both installation snippets are in the shared HTML template for every page. Container tags/triggers and any GA4 setup still require verification in the owner's GTM account. Existing CustomEvents are not automatically forwarded to `dataLayer`.
+- The owner supplied GTM container `GTM-WRZZBS6F`; its asynchronous main-thread loader and noscript fallback are in the shared HTML template for every page. Container tags/triggers and GA4 setup remain managed in the owner's GTM account. The app pushes the `service_cta_click`, `whatsapp_click`, `phone_click`, `email_click` and `enquiry_confirmed` events into `dataLayer` without form contents.
 - New proof modules require owner-approved facts and client permission. Future articles should be genuinely reviewed and published only if the owner reintroduces that scope.
 
 ## Research used

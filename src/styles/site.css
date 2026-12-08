@@ -89,3 +89,9 @@ table{font-size:16px}thead th{font-size:14px}
 .contact-next-steps article{padding:26px;border:1px solid #d8e3f4;border-radius:14px;background:#fff}.contact-next-steps h3{font-size:24px;line-height:1.3}.contact-next-steps p{font-size:17px;line-height:1.75}.contact-grid>div>.button{min-height:56px;font-size:16px;padding:16px 26px}@media(max-width:600px){.contact-grid>div>.button{width:100%}.contact-next-steps article{padding:24px}}
 
 .contact-grid>div>.button+.contact-tip{margin-top:24px}
+
+@media(max-width:600px){.mobile-header-cta{font-size:12px;padding:8px 10px}}
+@media(max-width:400px){.mobile-contact-cta{display:none}}
+
+.site-footer .footer-top .button{background:#2563eb;border-color:#2563eb;color:#fff}
+.site-footer .footer-top .button:hover{background:#1d4ed8;border-color:#1d4ed8}

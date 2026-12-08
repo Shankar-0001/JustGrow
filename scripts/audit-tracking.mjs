@@ -63,16 +63,19 @@ try {
   await send('Network.enable');
   await send('Audits.enable');
   await send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
-  if(process.env.NO_WORKER==='true')await send('Page.addScriptToEvaluateOnNewDocument',{source:'delete Navigator.prototype.serviceWorker;'});
   await viewport(390);await navigate('/');
   for(let i=0;i<60;i++){await pause(500);if(responses.some(r=>r.url.includes('/g/collect')&&r.status===204))break;}
-  const tracking=await evaluate("({workerScripts:[...document.querySelectorAll('script[type^=\"text/partytown\"]')].map(s=>({type:s.type,src:s.src})),controller:!!navigator.serviceWorker?.controller,registrations:null,hasGtmOnMain:!!window.google_tag_manager})");
+  const tracking=await evaluate("(async()=>{const registrations=await navigator.serviceWorker?.getRegistrations?.()||[];const hasLegacy=r=>[r.active,r.waiting,r.installing].some(worker=>worker?.scriptURL.includes('/~partytown/'));return {workerScripts:[...document.scripts].filter(script=>script.type.includes('partytown')).length,partytownRegistrations:registrations.filter(hasLegacy).length,hasGtmOnMain:!!window.google_tag_manager}})()");
   const report={targets,tracking,requests:requests.filter(r=>/partytown|googletagmanager|google-analytics/.test(r.url)),responses:responses.filter(r=>/partytown|googletagmanager|google-analytics/.test(r.url)),errors,deprecations};
   writeFileSync(path.join(output,'tracking.json'),JSON.stringify(report,null,2));
   const hits=requests.filter(r=>r.url.includes('/g/collect')&&new URL(r.url).searchParams.get('en')==='page_view');
   assert.equal(hits.length,1,'Exactly one page-view request');
   assert.ok(responses.some(r=>r.url.includes('/g/collect')&&r.status===204),'Analytics accepted the request');
-  assert.equal(tracking.hasGtmOnMain,process.env.NO_WORKER==='true','Worker execution, with standard fallback only when unsupported');
+  assert.equal(tracking.workerScripts,0,'No Partytown script tags');
+  assert.equal(tracking.partytownRegistrations,0,'Legacy Partytown service workers are unregistered');
+  assert.equal(tracking.hasGtmOnMain,true,'GTM executes on the main thread');
+  assert.equal(requests.filter(r=>r.url.includes('/gtm.js?id=GTM-WRZZBS6F')).length,1,'Exactly one GTM container request');
+  assert.equal(requests.filter(r=>r.url.includes('/~partytown/')).length,0,'No Partytown asset requests');
   assert.equal(errors.length,0,'No browser or worker errors');
   assert.equal(deprecations.length,0,'No deprecated browser API use');
   console.log(JSON.stringify({targets,tracking,pageViews:requests.filter(r=>r.url.includes('/g/collect')&&new URL(r.url).searchParams.get('en')==='page_view').length,collectStatuses:responses.filter(r=>r.url.includes('/g/collect')).map(r=>r.status),errors},null,2));

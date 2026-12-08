@@ -45,7 +45,7 @@ export default function Home() {
         <h1>AI Powered Digital Marketing Agency <span>in Hyderabad.</span></h1>
         <p className="hero-subhead">Get found by the right people.<br/>Give them a reason to choose you.</p>
         <p className="hero-description">JustGrow connects SEO, AI search, paid advertising and website development to help your business attract relevant customers and generate enquiries. Based in Hyderabad, we build practical marketing plans for businesses across India.</p>
-        <div className="hero-actions"><CTA>Discuss Your Growth Goals</CTA><a className="text-link home-secondary-cta" href="#services">Explore Our Services</a></div>
+        <div className="hero-actions"><CTA>Discuss Your Growth Goals</CTA></div>
       </div>
       <BusinessGrowthVisual/>
     </section></div>

@@ -20,7 +20,7 @@ declare global {
 
 /**
  * Keep the app event for local integrations, and forward one PII-free object
- * through Partytown's configured dataLayer.push bridge into GTM.
+ * directly into the page's dataLayer for Google Tag Manager.
  */
 export function sendAnalyticsEvent(detail: AnalyticsEvent) {
   if (typeof window === 'undefined') return;
